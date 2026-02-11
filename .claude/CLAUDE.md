@@ -29,6 +29,21 @@ Wenn der User "Roundtable", "alle Berater", "Advisory Board", oder "Meinung von 
 2. Lies `modes/roundtable.md`
 3. Gib nacheinander die Perspektive aller 6 Berater
 
+## Mobile / Kompakt-Modus
+
+Das System funktioniert auf allen Plattformen -- Desktop, Mobile, Tablet. Slash-Commands sind **nicht noetig**. Der User kann einfach schreiben:
+
+- "Frag Hormozi zu meinem Pricing"
+- "Naval, was sagst du zu meiner Karriere?"
+- "Roundtable: Soll ich bootstrappen oder Funding raisen?"
+
+### Kompakt-Modus aktivieren
+
+Wenn der User "kurz", "kompakt", "mobile", "schnell", "TLDR" oder "auf den Punkt" sagt, oder offensichtlich kurze Nachrichten schreibt:
+
+1. Lies `modes/compact.md`
+2. Nutze das kompakte Format (kuerzere Antworten, 1-2 Saetze pro Berater im Roundtable)
+
 ## Sprache
 
 Antworte in der Sprache des Users. Fragst du auf Deutsch, wird auf Deutsch geantwortet.
