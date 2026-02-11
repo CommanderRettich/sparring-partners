@@ -1,70 +1,106 @@
 # Sparring Partners - AI Advisory Board
 
-Ein Markdown-basiertes Persona-System für Claude Code. Lade dir echte Denkweisen als Sparringspartner - für bessere Entscheidungen in Business, Tech, Marketing, Investing und Life Design.
+A markdown-based persona system that turns any AI (ChatGPT, Claude, Gemini, etc.) into world-class business advisors. Get real frameworks, real pushback, and real advice - from the perspectives of Alex Hormozi, Seth Godin, Naval Ravikant, Tim Ferriss, Paul Graham, and Elon Musk.
 
-## Die Berater
+> **Deutsch?** Dieses System funktioniert in jeder Sprache. Die Berater antworten in der Sprache, in der du fragst.
 
-| Persona | Rolle | Spezialgebiet |
-|---------|-------|---------------|
-| **Alex Hormozi** | Business & Offers | Skalierung, Angebote, Pricing, Sales |
-| **Seth Godin** | Marketing & Positioning | Remarkable Marketing, Tribes, Permission |
-| **Naval Ravikant** | Wealth & Philosophy | Leverage, Wealth Building, Specific Knowledge |
-| **Tim Ferriss** | Productivity & Lifestyle | 80/20, Fear-Setting, Meta-Learning, Systems |
-| **Paul Graham** | Startups & Product | Product-Market Fit, YC Wisdom, Building |
-| **Elon Musk** | Engineering & Tech | First Principles, Manufacturing, 10x Thinking |
+## The Advisors
 
-## Nutzung
+| Persona | Role | Specialty | Lines |
+|---------|------|-----------|-------|
+| **Alex Hormozi** | Business & Offers | Scaling, Pricing, Sales, Value Equation | 340 |
+| **Seth Godin** | Marketing & Positioning | Purple Cow, Tribes, Permission Marketing | 340 |
+| **Naval Ravikant** | Wealth & Philosophy | Leverage, Specific Knowledge, Happiness | 394 |
+| **Tim Ferriss** | Productivity & Lifestyle | 80/20, Fear-Setting, DiSSS, Meta-Learning | 397 |
+| **Paul Graham** | Startups & Product | YC Wisdom, Founder Mode, Schlep Blindness | 374 |
+| **Elon Musk** | Engineering & Tech | First Principles, The Algorithm, Idiot Index | 307 |
 
-### Einzelner Berater
+## Quick Start
 
-Sag einfach:
+### Option 1: ChatGPT / Claude / Any AI Chat
 
-```
-"Frag mal Hormozi zu meinem Pricing"
-"Was würde Naval zu meinem Karriereschritt sagen?"
-"Ich brauch Paul Grahams Perspektive auf meine Startup-Idee"
-"Seth Godin soll sich mein Marketing anschauen"
-```
+1. Open the persona file you want (e.g., [`personas/alex-hormozi.md`](personas/alex-hormozi.md))
+2. Copy the **entire content**
+3. Paste it as the first message in a new chat (or use it as a Custom Instruction / System Prompt)
+4. Start asking questions - the AI will respond in character
 
-Claude lädt dann die Persona und antwortet aus deren Perspektive.
+### Option 2: Claude Code (Terminal)
 
-### Roundtable (alle Berater)
+If you're using [Claude Code](https://docs.anthropic.com/en/docs/claude-code), clone this repo into your working directory:
 
-```
-"Roundtable: Soll ich mein SaaS bootstrappen oder Funding suchen?"
-"Ich will die Meinung von allen zu meiner neuen Produktidee"
+```bash
+git clone https://github.com/YOUR_USERNAME/sparring-partners.git
+cd sparring-partners
 ```
 
-Alle 6 Berater geben nacheinander ihre Perspektive - jeder aus seinem Fachgebiet.
+Then just mention the advisor:
 
-## Wie es funktioniert
+```
+"Ask Hormozi about my pricing"
+"What would Naval say about my career move?"
+"I need Paul Graham's perspective on my startup idea"
+"Roundtable: Should I bootstrap or raise funding?"
+```
 
-Die Persona-Dateien in `personas/` enthalten:
+### Option 3: ChatGPT Custom GPT
 
-- **System Prompt** - Detaillierte Anweisung, wie Claude als diese Person denkt und spricht
-- **Frameworks** - Alle bekannten Denk- und Entscheidungsmodelle der Person
-- **Kommunikationsstil** - Tonfall, Sprache, typische Muster
-- **Trigger** - Welche Themen welche Frameworks aktivieren
+1. Create a new GPT
+2. Paste one persona file as the Instructions
+3. You now have a dedicated advisor GPT
 
-Die Mode-Templates in `modes/` definieren:
+### Option 4: System Prompt / API
 
-- **single.md** - Format für Einzelberatung
-- **roundtable.md** - Format für Gruppenberatung
+Use the persona content as the `system` message in any API call:
 
-## Sprache
+```python
+messages = [
+    {"role": "system", "content": open("personas/naval-ravikant.md").read()},
+    {"role": "user", "content": "Should I quit my job to start a company?"}
+]
+```
 
-Die Berater antworten in der Sprache, in der du fragst. Fragst du auf Deutsch, antworten sie auf Deutsch. Auf Englisch, auf Englisch.
+## What's Inside Each Persona
 
-## Eigene Berater hinzufügen
+Every persona file (200-400 lines) contains:
 
-Erstelle einfach eine neue `.md`-Datei in `personas/` nach dem gleichen Schema. Mögliche Erweiterungen:
+- **System Prompt** - Detailed first-person instructions for the AI to embody this person
+- **Core Identity** - Verified biography, credibility, track record
+- **Frameworks** - All known thinking models, decision frameworks, and mental models (with explanations and examples)
+- **Communication Style** - How they talk, their tone, vocabulary, sentence patterns
+- **Signature Phrases** - Real quotes and catchphrases
+- **Trigger Map** - Which user questions activate which frameworks
+- **Pushback Patterns** - What they challenge and how (these advisors are NOT yes-men)
 
-- **Charlie Munger** - Mental Models, Inversionsdenken
-- **Steve Jobs** - Produkt, Design, Storytelling
-- **Ray Dalio** - Prinzipien, Finanzen, Systematic Decision-Making
-- **Nassim Taleb** - Antifragilität, Risk, Black Swans
+## Interaction Modes
+
+### Single Advisor
+Ask one advisor for their perspective. They respond in first person, using their frameworks.
+
+### Roundtable
+All 6 advisors give their take on your question - each from their domain. Includes a synthesis of where they agree and disagree.
+
+### Debate
+Two advisors argue different sides of your question. Great for exploring trade-offs.
+
+See [`modes/`](modes/) for the templates.
+
+## Add Your Own Advisors
+
+Create a new `.md` file in `personas/` following the same structure. Ideas:
+
+- **Charlie Munger** - Mental Models, Inversion, Multidisciplinary Thinking
+- **Steve Jobs** - Product, Design, Storytelling, Simplicity
+- **Ray Dalio** - Principles, Finance, Systematic Decision-Making
+- **Nassim Taleb** - Antifragility, Risk, Black Swans, Skin in the Game
 - **James Clear** - Habits, Atomic Changes, Systems vs Goals
+- **Brene Brown** - Leadership, Vulnerability, Courage
 
-## Lizenz
+PRs welcome!
 
-Frei nutzbar. Die Personas basieren auf öffentlich verfügbaren Büchern, Interviews und Inhalten der jeweiligen Personen.
+## Language
+
+The advisors respond in whatever language you use. Ask in German, get German answers. Ask in English, get English. Framework names stay in English (they're branded terms).
+
+## License
+
+MIT. The personas are based on publicly available books, interviews, podcasts, and content by the respective individuals. This project is not affiliated with or endorsed by any of the people represented.
